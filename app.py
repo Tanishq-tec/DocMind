@@ -308,7 +308,7 @@ def load_chain(pdf_path: str):
     loader = PyPDFLoader(pdf_path)
     docs   = loader.load()
 
-    splitter = RecursiveCharacterTextSplitter(chunk_size=1500, chunk_overlap=100)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=180)
     chunks   = splitter.split_documents(docs)
 
     embedding_model = OpenAIEmbeddings(
